@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Egg Production Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">🥚</span>
+                <h2>EggTrack</h2>
+            </div>
+
+            <nav>
+                <a href="/" class="active">▦ Dashboard</a>
+               <!--
+                <a href="#record">＋ Record Production</a>
+                <a href="#records">▤ Production Records</a>
+               --> 
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Poultry Management</p>
+                <small>EggTrack Dashboard</small>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>Egg Production</h1>
+                    <p>Monitor and manage your daily egg production.</p>
+                </div>
+
+                <div class="profile">
+                    <span>🐔</span>
+                    <div>
+                        <strong>Farm Manager</strong>
+                        <small>Administrator</small>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Summary Cards -->
+            <section class="stats">
+
+                <div class="stat-card">
+                    <div class="stat-icon yellow">🥚</div>
+                    <p>Total Eggs Collected</p>
+                    <h2 id="totalEggs">0</h2>
+                    <small>All recorded production</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">🏠</div>
+                    <p>Production Records</p>
+                    <h2 id="recordCount">0</h2>
+                    <small>Total entries recorded</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">📊</div>
+                    <p>Average Eggs per Record</p>
+                    <h2 id="averageEggs">0</h2>
+                    <small>Across all records</small>
+                </div>
+
+            </section>
+
+            <!-- Record Form -->
+            <section class="panel" id="record">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Record Egg Production</h2>
+                        <p>Add a new production entry.</p>
+                    </div>
+                </div>
+
+                <form id="eggForm">
+
+                    <div class="form-group">
+                        <label for="shed_name">Shed Name</label>
+                        <input
+                            type="text"
+                            id="shed_name"
+                            placeholder="e.g. Ombati"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="count">Number of Eggs</label>
+                        <input
+                            type="number"
+                            id="count"
+                            min="1"
+                            placeholder="Enter egg count"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        + Save Production Record
+                    </button>
+
+                </form>
+
+                <p id="formMessage" class="message"></p>
+
+            </section>
+
+            <!-- Production Records -->
+            <section class="panel" id="records">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Recent Production Records</h2>
+                        <p>Review your recorded egg production.</p>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Shed Name</th>
+                                <th>Egg Count</th>
+                                <th>Date Recorded</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="eggRecords">
+                            <tr>
+                                <td colspan="3">Loading records...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <footer>
+                <p>EggTrack © 2026 | Poultry Production Management</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
